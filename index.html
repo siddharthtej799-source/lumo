@@ -9,6 +9,8 @@
   <meta property="og:description" content="Offline captions and editing helpers for Premiere Pro. No monthly limits.">
   <meta property="og:image" content="img/og.png">
   <link rel="icon" href="img/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@700;800&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -27,9 +29,21 @@
         <a class="btn primary" href="#pricing">Get Lumo²</a>
         <a class="btn ghost" href="#download">Try it 7 days</a>
       </div>
-      <p class="note">Windows · Premiere Pro 2022 or newer · works offline</p>
+      <p class="note">Windows 10 / 11 · Premiere Pro 2022 or newer · works offline · <b>not available for Mac yet</b></p>
     </div>
-    <img class="shot" src="img/shot-captions.png" alt="Lumo² panel in Premiere Pro: Telugu words ready to check before the captions are added">
+    <div class="stage" aria-label="Example: Telugu captions appearing word by word on a reel">
+      <div class="phone"><div class="screen">
+        <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+        <div class="cap c1"><span>నమస్కారం</span> <span class="hi">అందరికీ</span></div>
+        <div class="cap c2"><span>ఈ రోజు</span> <span class="hi">Premiere Pro</span> <span>లో</span></div>
+        <div class="cap c3"><span>captions</span> <span class="hi">ఈజీగా</span> <span>పెడదాం!</span></div>
+      </div></div>
+      <div class="mini">
+        <div class="mrow"><img src="img/logo.svg" alt=""><b>Lumo²</b><span class="ok">✓ 14 words</span></div>
+        <div class="mbar"><i></i></div>
+        <div class="mbtn">Add captions to timeline</div>
+      </div>
+    </div>
   </div>
 
   <section id="features">
@@ -51,7 +65,14 @@
   <section>
     <div class="showcase">
       <figure><img class="shot" src="img/shot-styles.png" alt="Caption styles in the Lumo² panel"><figcaption>Pick a style and see it on your own clip before adding it.</figcaption></figure>
-      <figure><img class="shot" src="img/shot-sounds.png" alt="Sounds in the Lumo² library"><figcaption>Sounds sorted by kind, at the same loudness. ▶ to listen, click to add.</figcaption></figure>
+      <figure><div class="sounds" aria-label="Built-in sounds">
+        <span><i>▶</i>Swoosh in<small>Whoosh</small></span><span><i>▶</i>Cut hit<small>Hit</small></span>
+        <span><i>▶</i>Soft pop<small>Pop</small></span><span><i>▶</i>Tone riser<small>Riser</small></span>
+        <span><i>▶</i>Deep boom<small>Hit</small></span><span><i>▶</i>Ding note<small>Notification</small></span>
+        <span><i>▶</i>Glitch burst<small>Glitch</small></span><span><i>▶</i>Film shutter<small>Camera</small></span>
+        <span><i>▶</i>Key press<small>Typing</small></span><span><i>▶</i>Coin drop<small>Cash</small></span>
+        <span><i>▶</i>Success<small>Notification</small></span><span><i>▶</i>Braam<small>Hit</small></span>
+      </div><figcaption>58 built-in sounds plus your own, sorted by kind at the same loudness. ▶ to listen, click to add. Smart SFX places them for you.</figcaption></figure>
     </div>
   </section>
 
@@ -86,8 +107,19 @@
     </div>
   </section>
 
-  <section id="how">
+  <section id="flow">
     <h2>How it works</h2>
+    <p class="sub">From a talking clip to finished captions in four steps.</p>
+    <div class="flow">
+      <div class="fstep"><b>1</b><h3>Select &amp; Transcribe</h3><p>Pick your clip on the timeline. Lumo² listens: about 20 seconds for 5 minutes of speech.</p><span class="fbar"></span></div>
+      <div class="fstep"><b>2</b><h3>Check the words</h3><p>Fix any word once. Move a word between captions with ‹ ›.</p><span class="fbar"></span></div>
+      <div class="fstep"><b>3</b><h3>Pick a style</h3><p>59 styles, animations and colours. See it on your own clip first.</p><span class="fbar"></span></div>
+      <div class="fstep"><b>4</b><h3>Add to timeline</h3><p>Captions land on a track above your clip, frame-exact. Edit and update any time.</p><span class="fbar"></span></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>Get started</h2>
     <div class="steps" id="download">
       <div class="card"><h3>Download and install</h3><p>Download Lumo², unzip, double-click <b>Install Lumo.bat</b>. One-time setup, about 4 GB, 10–30 minutes. <br><a class="btn ghost" style="margin-top:12px" href="#" data-download>Download Lumo²</a></p></div>
       <div class="card"><h3>Try it 7 days</h3><p>Every feature unlocked for 7 days. Open Premiere Pro › Window › Extensions › Lumo².</p></div>
@@ -100,13 +132,14 @@
     <ul class="req">
       <li>Windows 10 or 11</li><li>Adobe Premiere Pro 2022 or newer</li><li>8 GB RAM (16 GB better)</li>
       <li>About 10 GB of free disk space</li><li>Internet only for the first install</li><li>NVIDIA graphics card: optional, faster</li>
-      <li>Not yet available for Mac</li>
+      <li><b>Mac: not supported yet</b> (Windows only for now)</li>
     </ul>
   </section>
 
   <section id="faq">
     <h2>Questions</h2>
     <details class="faq"><summary>Does it need the internet?</summary><p>Only for the first install. After that Lumo² works fully offline. The optional "Pro accuracy" uses Google Gemini with your own free key and needs internet only when you turn it on.</p></details>
+    <details class="faq"><summary>Does it work on Mac?</summary><p>Not yet. Lumo² works on Windows 10 and 11 only for now, so please don't buy it for a Mac.</p></details>
     <details class="faq"><summary>Are there limits on minutes or video length?</summary><p>No. Lumo² runs on your PC, so there are no monthly hours and no video length limits.</p></details>
     <details class="faq"><summary>Why is the install about 4 GB?</summary><p>The speech and translation models run on your own computer instead of a server. That is what makes it offline, private and unlimited.</p></details>
     <details class="faq"><summary>How do I get my licence key?</summary><p>Right after payment it is shown on the confirmation page and emailed to you. Paste it in the panel (badge at the top right).</p></details>
