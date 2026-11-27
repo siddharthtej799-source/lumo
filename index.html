@@ -78,11 +78,15 @@
 
   <section id="pricing">
     <h2>Pricing</h2>
-    <p class="sub">Pay once, launch price. No monthly hours, no video length limits. Try everything free for 7 days first.</p>
+    <p class="sub">Pay once. No monthly hours, no video length limits. Try everything free for 7 days first.</p>
+    <div class="launch" id="launch">
+      <div class="lrow"><b>🚀 Launch offer: first 100 buyers</b><span id="leftText">100 of 100 spots left</span></div>
+      <div class="lbar"><i id="leftBar" style="width:100%"></i></div>
+    </div>
     <div class="plans">
       <div class="plan">
         <h3>Lumo² Captions</h3>
-        <div class="price">₹479 <small>one-time · launch offer</small></div>
+        <div class="price" data-full="799" data-launch="479"><s>₹799</s> ₹479 <small>one-time</small></div>
         <ul>
           <li>Telugu, Hindi, Tamil, English captions (+ Kannada, Malayalam, Marathi, Bengali)</li>
           <li>English letters, Mixed or Telugu letters</li>
@@ -94,7 +98,7 @@
       </div>
       <div class="plan best">
         <h3>Lumo² Pro</h3>
-        <div class="price">₹899 <small>one-time · launch offer</small></div>
+        <div class="price" data-full="1,499" data-launch="899"><s>₹1,499</s> ₹899 <small>one-time</small></div>
         <ul>
           <li>Everything in Captions</li>
           <li>English translation: English or both lines</li>
@@ -157,6 +161,19 @@
 <script>
   // links set in one place: your Razorpay pages and the download link
   var LINKS = { captions: "", pro: "", download: "" };
+  // launch offer: the first 100 buyers. counter.json {"sold": n, "limit": 100} is updated after every sale
+  fetch("counter.json?v=" + Date.now()).then(function (r) { return r.json(); }).then(function (c) {
+    var limit = c.limit || 100, left = Math.max(0, limit - (c.sold || 0));
+    if (left > 0) {
+      document.getElementById("leftText").textContent = left + " of " + limit + " spots left";
+      document.getElementById("leftBar").style.width = (100 * left / limit) + "%";
+    } else {   // offer over: full prices, no strike
+      document.getElementById("launch").hidden = true;
+      document.querySelectorAll(".price[data-full]").forEach(function (p) {
+        p.innerHTML = "₹" + p.dataset.full + " <small>one-time</small>";
+      });
+    }
+  }).catch(function () { /* no counter yet: the launch offer shows as written */ });
   document.querySelectorAll("[data-buy]").forEach(function (a) { if (LINKS[a.dataset.buy]) a.href = LINKS[a.dataset.buy]; });
   document.querySelectorAll("[data-download]").forEach(function (a) { if (LINKS.download) a.href = LINKS.download; });
 </script>

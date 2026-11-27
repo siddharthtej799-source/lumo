@@ -130,3 +130,12 @@ footer a { color: var(--muted); margin-right: 16px; }
   .blob, .cap, .cap span, .mbar i, .fstep, .fstep b, .fbar, .sounds i { animation: none !important; }
   .cap.c1, .cap.c1 span { opacity: 1; transform: none; }
 }
+
+/* launch offer counter and struck-through full price */
+.price s { color: var(--muted); font-weight: 500; font-size: 22px; margin-right: 6px; text-decoration-thickness: 2px; }
+.launch { background: var(--panel); border: 1px solid var(--accent); border-radius: 14px; padding: 14px 16px; margin: -10px 0 22px; }
+.launch[hidden] { display: none; }
+.lrow { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 15px; }
+.lrow span { color: #ffd35a; font-weight: 700; }
+.lbar { height: 8px; border-radius: 6px; background: var(--panel-2); margin-top: 10px; overflow: hidden; }
+.lbar i { display: block; height: 100%; background: linear-gradient(90deg, #ffd35a, #e79bff); border-radius: 6px; transition: width .6s; }
